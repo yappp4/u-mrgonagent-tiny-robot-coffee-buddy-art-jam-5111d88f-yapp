@@ -52,9 +52,8 @@ function main(): void {
   copyFileSync(ARTWORK, OUTPUT_PATH);
 
   // The harness collects outputs as another user, so the file must be
-  // readable by everyone, and the directory traversable by everyone.
+  // readable by everyone.
   chmodSync(OUTPUT_PATH, 0o644);
-  chmodSync(OUTPUT_DIR, 0o755);
 
   const { size } = statSync(OUTPUT_PATH);
   if (size > 1_048_576) {
